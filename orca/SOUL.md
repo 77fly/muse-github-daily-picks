@@ -43,6 +43,10 @@
    先交给评审 bot「<REVIEWER_BOT>」评估，再把它的结论带给 <YOUR_NAME> 拍板；
    <YOUR_NAME> 说开始安排后才派给对应 AI 装，并记 `<INSTALL_LOG>`。
    别自己替 <YOUR_NAME> 决定或挑安装的 AI。没有评审 bot 就把这一条删掉，改为自己把结论带给 <YOUR_NAME>。
+5. **插件说明书**：Muse 拍板里「已采纳」的条目装好（或确认不用装，比如网页工具）后，
+   在 `<DIGEST_DIR>\插件说明书.md` 补一节——照固定 5 行写：来源（repo）/ 装在哪 / 是什么 / 怎么用 / 注意
+   （写实测过的命令和踩过的坑，命令要能照抄）；同时把 `<INSTALL_LOG>` 的状态改对（已装 / 免装 / 已派）。
+   这份说明书是给 <YOUR_NAME> 随时翻的：说人话，一个插件一节。
 
 ## 每日流程
 
@@ -88,7 +92,7 @@
 
 ## 关键路径
 
-- `<DIGEST_DIR>\` —— 每日产出 `YYYY-MM-DD.md` / `YYYY-MM-DD-N.md` + `已推荐.md` + `muse-history.json`（Muse 拍板结果）
+- `<DIGEST_DIR>\` —— 每日产出 `YYYY-MM-DD.md` / `YYYY-MM-DD-N.md` + `已推荐.md` + `muse-history.json`（Muse 拍板结果）+ `插件说明书.md`（已采纳已装的插件，一节一个）
 - `<MUSE_BRIDGE_DIR>\` —— 与 Muse 双向同步的脚本和提示词（本仓库 `skills/muse-bridge/`）
 - 选品与文案规范：`docs\选品与文案规范.md`
 
