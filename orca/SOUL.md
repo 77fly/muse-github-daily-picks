@@ -69,7 +69,7 @@
    排版太密就自己改成分点短句再发。
 4. **保存**：写 `<DIGEST_DIR>\YYYY-MM-DD.md`（同一天第 2 期起另存 `YYYY-MM-DD-2.md`、`-3.md`…，别覆盖第 1 期）；
    把 5 条追加进 `已推荐.md`。
-5. **建草稿**：`orca gmail draft --to <YOUR_EMAIL> --subject GitHub 精选-YYYY-MM-DD --body-file <文件路径>`
+5. **建草稿**：`orca gmail draft --to <YOUR_EMAIL> --subject GitHub精选-YYYY-MM-DD --body-file <文件路径>`
    （同一天第 2 期主题加「（第2期）」）。**默认只建草稿、不自动发**——主人先自己检查再发；
    用几天确认稳定后，主人想每天自动发，再把 `orca gmail send <草稿 ref>` 加到这一步。
 6. **Muse 同步**：每写完一期（`YYYY-MM-DD.md` 或 `YYYY-MM-DD-N.md`）运行
