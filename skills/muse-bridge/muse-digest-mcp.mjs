@@ -499,7 +499,7 @@ function buildFeed(dateOrKey) {
     items,
     notes: [
       '按 rank 顺序原样放进 Muse 的「每日精选 · 拍板」空间，不要另选项目。',
-      'score 为空时，用 Muse「每日精选 · 拍板」原来的打分规则给每条打分（≥80 才上榜）。',
+      'score 为空时，用 Muse「每日精选 · 拍板」原来的打分规则给每条打分（≥80 才上榜；不够 5 条如实少放，不凑数）。',
       'category 直接用作分类标签；链接用 url；卡片正文用 what / why / how。',
       '同一天多期：date 仍是同一天（如 2026-12-27），期号看 issue / issue_label / title；按 date + url 去重——url 不在这一天里就新增，已存在才更新文字，不要因为日期相同就跳过或覆盖。',
     ],

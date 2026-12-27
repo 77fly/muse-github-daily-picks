@@ -15,7 +15,7 @@
 
 ## 1. 原理：Muse 云端怎么读到你这台电脑上的文件？
 
-调研结论（Meta 官方文档 + 第三方实测，来源在文末）：
+调研结论（**社区实践总结，非官方文档**；以你 Muse 应用里的官方帮助中心为准，出处见文末）：
 
 - Muse 桌面应用的本体跑在云端 VM 上，**自定义连接器 / MCP 只能连公网可达的地址，连不到 `127.0.0.1`**；
   Muse 的 Space 应用数据也在云端，**外部没有可直接写的 API**，只有 Muse 自己（对话 / 技能 / 定时任务 / Space 的 actions）能往里写。
@@ -187,13 +187,15 @@ node skills\muse-bridge\muse-digest-mcp.mjs --root $env:TEMP\digest-demo --feed-
 1. 在你的电脑上准备好 `<DIGEST_DIR>`（按 `examples/sample-digest/` 的格式写 `YYYY-MM-DD.md` 和 `已推荐.md`），
    把 `skills/muse-bridge` 复制到 `<MUSE_BRIDGE_DIR>`（比如 `<DIGEST_DIR>\bridge\`），并装好 Node 18+。
 2. 跑一次 `node <MUSE_BRIDGE_DIR>\muse-digest-mcp.mjs --root <DIGEST_DIR> feed`，确认生成了 `feed\latest.json`。
-3. 打开 Muse 桌面应用 → 设置（齿轮）→ 权限 / Permissions：确认「文件访问 / File system access」是开的，
-   连接器和网络访问建议设为「一律询问」。Muse 弹本机文件授权时点「允许此任务」或「一律允许」。
+3. 打开 Muse 桌面应用 → 设置（齿轮）→ 权限 / Permissions：确认「文件访问 / File system access」是开的；
+   连接器和网络访问设为「每次都询问」。Muse 弹本机文件授权时，**只在它要读你需要的那一个文件（`<MUSE_BRIDGE_DIR>\feed\latest.json`）时点一次「允许此任务」**，
+   **不要选「一律允许 / 始终允许」**——Windows 的文件访问权限一旦允许，Muse 就能读改本机文件，**并不能限制到某一个文件夹**；不用了可以在 设置 → 权限 里关掉。
 4. 把 `skills\muse-bridge\muse-skill\导入提示词.md` 里的 **第 1 步**整段复制到 Muse 聊天里发送
    （先把里面的 `<MUSE_BRIDGE_DIR>`、`<SPACE_NAME>`、`<DIGEST_DIR>` 换成你的实际路径和空间名）。
-   Muse 会读 `feed\latest.json`、把 5 条放进空间，并把这个流程存成技能 `github-digest-bridge`。
-5. 发 **第 2 步** → 让 Muse 建每天 07:35（或你想要的时间）的定时任务。
+   Muse 会读 `feed\latest.json`、把 5 条放进空间，并把这个流程记成技能 `github-digest-bridge`（Meta 的技能由内置提供，若不能存成自定义技能，就把这段当普通指令发，效果一样）。
+5. 发 **第 2 步** → 让 Muse 建每天 07:35（或你想要的时间，**用你 Muse 账号的时区**）的定时任务；它会在对话里跟你确认日程，之后在 **Upcoming**（助手头像）里查看/修改，建好后让它报下一次运行时间。
 6. 发 **第 3 步** → 以后你在空间里点完「采纳 / 先保留 / 跳过」，Muse 会把结果写进 `inbox\muse-decisions.json`。
+   如果空间里的按钮点了没反应（按钮自动写回只是社区经验，没有官方保证）：直接在聊天里对它说「把今天的拍板结果写到 `<MUSE_BRIDGE_DIR>\inbox\muse-decisions.json`」即可。
 7. 你自己这边：每写好新的一期就跑一次 `feed`；开始选品前跑一次 `sync`（或读 `get_muse_history`），看上次的拍板结果。
 
 > 如果你的 Muse 空间卡片原本是它自己的技能/定时任务生成的：第 1 步里那句「用你连接我这台 Windows 电脑的文件工具读取 …」就是让它把数据源换成本机 feed；
@@ -227,8 +229,15 @@ MCP stdio 端到端（initialize / tools/list / 6 个工具）、以及 `127.0.0
 
 ## 来源
 
-- Meta Muse 自定义连接器/本机不可达：https://parallel.ai/articles/meta-muse-custom-integrations 、https://tokenrip.com/blog/meta-muse-custom-connector
-- Muse Spaces（云端 VM 上的 Space 应用、数据在 VM）：https://seo.whoops.com.tw/meta-muse-spaces-workflow/ 、https://www.cybergarage.org/blog/muse-persistent-agent-harness/
-- Muse 架构（记忆/技能/定时任务/云端 VM）：https://cubxxw.com/zh/ai-agent/posts/muse-personal-agent-architecture/
-- Muse Windows 应用本地文件访问：https://metamuseai.site/muse/windows/ 、https://windows.gadgethacks.com/news/meta-muse-for-windows-file-access-vs-pc-control-explained/
-- 社区工具 muse-assistant（需浏览器登录态，本方案未用）：https://github.com/joutvhu/muse-assistant
+> 说明：Muse 的界面和权限说明更新较快，本页的结论来自**社区实践总结（非官方）**，请以你 Muse 应用里的官方帮助中心为准。
+
+- **官方 / 内置帮助**（在 Muse 应用内 → 帮助 / Help center，或 Meta 帮助中心的 Muse 页面）：
+  - 「How Muse works with Connectors」（连接器怎么工作）
+  - 「How Muse works with skills」（技能由 Meta 内置，不用自己安装）
+  - 「How Muse works with your guidance and approval」（权限与审批：Allow once / Allow for this task / Allow for this site / Always allow / Deny）
+  - Reminders / Upcoming（定时任务在对话里确认，在 助手头像 → Upcoming 里查看；时间用你账号的时区）
+- **社区资料（非官方，仅供了解）**：
+  - awesome-muse（Muse 指南 / 工具 / 新闻合集）：https://github.com/cszach/awesome-muse
+  - LISA 的 Muse 调研笔记（架构与机制）：https://github.com/oratis/LISA
+  - muse-assistant（社区 CLI / MCP，需浏览器登录态——**本方案未用**）：https://github.com/joutvhu/muse-assistant
+- **本机实测经验**：官方 Windows 应用允许「文件访问」后，Muse 云端可通过本机文件工具（`files.list / files.read / files.write` 等）读写这台电脑上的文件——这是本仓库「本机 feed + inbox 回写」方案的基础。
