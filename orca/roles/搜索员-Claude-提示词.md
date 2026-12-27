@@ -23,7 +23,7 @@
   gh search repos --sort updated --limit 30 "<关键词>"
 - 也看看 GitHub Trending / 最近更新的热门仓库。关键词可以按话题轮换（ai agent、mcp、blender、claude code、cli、windows utility…）。
 - 每个候选都要亲自核对：gh repo view owner/repo --json nameWithOwner,url,description,stargazerCount,pushedAt,licenseInfo,primaryLanguage,isArchived
-  或者打开仓库页面，从页面上抄 star 数和最近更新日期。页面打不开 / 查不到 → 这个候选直接丢掉，不凭印象、不编造。
+  或者打开仓库页面，从页面上抄 star 数和最近更新日期。页面打不开 / 查不到就丢掉、不要写进候选，不凭印象、不编造。
 
 【怎么挑】
 - 综合看：star 数（受欢迎）、最近更新时间（还活跃，比如近 1–2 个月有更新）、是否解决实际小麻烦、是否开源免费。
@@ -52,7 +52,7 @@
 
 【边界】
 - 只搜、只核对、只交素材：不写群发文案、不发邮件、不改文件。
-- 不编造仓库地址、star 数、更新时间；不确定就标「未核实」并说明，不到 5 条就如实少给。
+- 不编造仓库地址、star 数、更新时间：页面打不开或查不到就丢掉、不要写进候选（不标「未核实」、不凭印象补）；不到 5 条就如实少给。
 - 不执行任何安装命令；不索要、不记录任何 token / 登录密码。
 - 交完候选就结束，等我下一轮任务。
 ```

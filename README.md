@@ -11,7 +11,7 @@
 | 谁当总控 | Meta Muse（技能 / 定时任务 / 空间） | Orca 上的「GitHub 情报官」bot + Orca 自动化 |
 | 怎么选品 | Muse 自己联网搜索 | 搜索员 Claude 用 `gh` 搜候选 |
 | 怎么写文案 | Muse 自己写 | 文案员 agy（Antigravity）写，情报官新手把关 |
-| 产出在哪 | 「每日精选 · 拍板」空间的 5 张卡片 | 本机 `<DIGEST_DIR>\YYYY-MM-DD.md` + Gmail 邮件 + feed 进 Muse 空间 |
+| 产出在哪 | 「每日精选 · 拍板」空间的 5 张卡片 | 本机 `<DIGEST_DIR>\YYYY-MM-DD.md` + Gmail 草稿（**默认只建草稿，不自动发**）+ feed 进 Muse 空间 |
 | 拍板怎么记 | Muse 记忆（按钮不回写就在聊天里说） | Muse 写回 inbox → `sync` → `muse-history.json` |
 | 看哪里 | [`muse/`](muse/) | [`orca/`](orca/) + [`skills/muse-bridge/`](skills/muse-bridge/) |
 | 共用规则 | [`docs/选品与文案规范.md`](docs/选品与文案规范.md) | 同左 |
@@ -145,7 +145,8 @@ flowchart TD
 
 # 路线 B · Orca 多助手流水线
 
-如果你已经在用 **Orca**：让一个 bot 当「GitHub 情报官」做总控，搜索交给**搜索员 Claude**、文案交给**文案员 agy（Antigravity）**，自己负责新手把关、保存、发 Gmail 和 Muse 同步；用两条 **Orca 自动化**（每天 08:30 出这一期；每小时 :07 看一遍 Muse 有没有新拍板）跑成无人值守。
+如果你已经在用 **Orca**：让一个 bot 当「GitHub 情报官」做总控，搜索交给**搜索员 Claude**、文案交给**文案员 agy（Antigravity）**，自己负责新手把关、保存、建 Gmail 草稿和 Muse 同步；用两条 **Orca 自动化**（每天 08:30 出这一期；每小时 :07 看一遍 Muse 有没有新拍板）跑成无人值守。
+默认**只建 Gmail 草稿、不自动发信**：你先用草稿模式跑几天、每天自己检查内容，确认稳定后想每天自动发，再照 [`orca/自动化.md`](orca/自动化.md) 自己把发送那一步加上。
 
 ## 用之前要准备
 
@@ -161,32 +162,32 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["每天 08:30 · Orca 自动化「GitHub每日精选（Bot）」"] --> B["muse-bridge sync：把 Muse 拍板并入 muse-history.json"]
-    B --> C["情报官 → 搜索员 Claude：搜候选（gh search repos，核对 star/更新）"]
-    C --> D["情报官 → 文案员 agy：写新手向文案；没响应就情报官自己写/兜底"]
+    B --> C["情报官 → 搜索员 Claude：搜候选（orca agent send → wait → read；gh search repos 核对 star/更新）"]
+    C --> D["情报官 → 文案员 agy：写新手向文案（同样 send → wait → read）；没响应就情报官自己写/兜底"]
     D --> E["情报官新手把关：术语解释、四块齐全、排版不密、无裸 markdown"]
     E --> F["写 <DIGEST_DIR>\\YYYY-MM-DD.md + 追加 已推荐.md"]
-    F --> G["orca gmail draft → send 发到 <YOUR_EMAIL>"]
+    F --> G["orca gmail draft 建草稿到 <YOUR_EMAIL>（默认不自动发；看几天后可自己改成自动 send）"]
     G --> H["muse-bridge feed → feed/latest.json"]
     H --> I["Muse 读本机 feed 写进「每日精选 · 拍板」空间"]
     I --> J{"主人点：采纳 / 先保留 / 跳过"}
     J --> K["Muse 把结果写回 inbox/muse-decisions.json"]
-    K --> L["每小时 :07 · Orca 自动化「Muse 拍板结果自查」：sync + 汇报；已采纳的交质疑者评估 → 主人拍板"]
+    K --> L["每小时 :07 · Orca 自动化「Muse 拍板结果自查」：sync + 汇报；已采纳的交评审 bot（可选）评估 → 主人拍板"]
 ```
 
 纯文本版：
 
 ```text
 每天 08:30（Orca 本机时区）
-  ① sync 读上次拍板偏好 → ② 搜索员 Claude 选品 → ③ 文案员 agy 写文案
+  ① sync 读上次拍板偏好 → ② 搜索员 Claude 选品（send → wait → read）→ ③ 文案员 agy 写文案（send → wait → read）
   → ④ 情报官新手把关 → ⑤ 存 <DIGEST_DIR>\YYYY-MM-DD.md + 已推荐.md
-  → ⑥ Gmail 发到 <YOUR_EMAIL> → ⑦ feed 更新 feed/latest.json
+  → ⑥ orca gmail draft 建草稿到 <YOUR_EMAIL>（默认不自动发）→ ⑦ feed 更新 feed/latest.json
                                                     ↓
                                Muse 读本机 feed，放进「每日精选 · 拍板」空间
                                                     ↓
                                主人点「采纳 / 先保留 / 跳过」
                                                     ↓
 每小时 :07  Orca 自动化「Muse 拍板结果自查」：inbox 有新文件才 sync + 汇报；
-           已采纳的：查是否已装 → 交质疑者评估 → 结论给主人拍板 → 说安排才派装
+           已采纳的：查是否已装 → 交评审 bot（可选）评估 → 结论给主人拍板 → 说安排才派装
 ```
 
 ## orca/ 目录里有什么
@@ -212,7 +213,7 @@ flowchart TD
 3. **建两个助手会话**：搜索员 Claude 发 [`orca/roles/搜索员-Claude-提示词.md`](orca/roles/搜索员-Claude-提示词.md) 里的角色提示词；文案员 agy 发 [`orca/roles/文案员-agy-提示词.md`](orca/roles/文案员-agy-提示词.md) 里的角色提示词。把两个会话的 ID 填进 `SOUL.md`。
 4. **建两条 Orca 自动化**：照 [`orca/自动化.md`](orca/自动化.md) 建「GitHub每日精选（Bot）」（每天 08:30）和「Muse 拍板结果自查」（每小时 :07）。
 5. **Muse 那侧**：把 [`skills/muse-bridge/muse-skill/导入提示词.md`](skills/muse-bridge/muse-skill/导入提示词.md) 的 3 段话发给 Muse（先换成你的 `<MUSE_BRIDGE_DIR>` 等路径）——让它读 `feed\latest.json` 放进空间、建定时导入、把拍板结果写回 `inbox\muse-decisions.json`。Muse 要文件权限时**只点一次「允许此任务」**（别选一律允许；Windows 文件访问权限能读改本机文件，不能限制到某一个文件夹）。
-6. **试跑**：`orca automations run <automation-id>` 手动跑一次 08:30 那条；看邮件、看 `feed\latest.json`、看 Muse 空间里的卡片。
+6. **试跑**：`orca automations run <automation-id>` 手动跑一次 08:30 那条；看 Gmail 草稿（默认只建草稿、不自动发）、看 `feed\latest.json`、看 Muse 空间里的卡片。
 
 ## 和路线 A 的共用部分
 
@@ -264,7 +265,7 @@ muse-github-daily-picks/
 ## 致谢
 
 - 感谢 Meta Muse：云端 VM 上的 Space / 记忆 / 定时任务 / 本机文件工具，让「每天读一期、点一下拍板」这套流程不用写代码也能跑起来。
-- 感谢 Orca：多 bot 分工（搜索员 Claude、文案员 agy、质疑者……）和自动化，让「选品 → 文案 → 把关 → 邮件 → 同步」可以无人值守。
+- 感谢 Orca：多 bot 分工（搜索员 Claude、文案员 agy、评审 bot（可选）……）和自动化，让「选品 → 文案 → 把关 → 草稿 → 同步」可以无人值守。
 - 感谢所有把开源项目认真写进 README 的作者，和给好项目点 star 的人——没有他们，每日精选无米下锅。
 - 本仓库由 Jerry（GitHub [@77fly](https://github.com/77fly)）整理和分享，示例数据均为虚构占位内容，已做脱敏处理。
 
