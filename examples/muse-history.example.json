@@ -1,0 +1,67 @@
+{
+  "schema": "github-digest-muse-history/v1",
+  "updated_at": "2026-12-27T13:25:12+08:00",
+  "source": "Muse「每日精选 · 拍板」",
+  "days": [
+    {
+      "date": "2026-01-15",
+      "items": [
+        {
+          "repo": "demo-org/awesome-agent",
+          "url": "https://github.com/demo-org/awesome-agent",
+          "title": "demo-org / awesome-agent",
+          "rank": 1,
+          "category": "AI Agent",
+          "score": 91,
+          "decision": "adopted",
+          "decided_at": "2026-01-16T07:50:00+08:00",
+          "label": "已采纳"
+        },
+        {
+          "repo": "demo-org/code-genie",
+          "url": "https://github.com/demo-org/code-genie",
+          "title": "demo-org / code-genie",
+          "rank": 2,
+          "category": "AI 编程工具",
+          "score": 88,
+          "decision": "kept",
+          "decided_at": "2026-01-16T07:52:00+08:00",
+          "label": "已保留"
+        },
+        {
+          "repo": "demo-org/blender-helper",
+          "url": "https://github.com/demo-org/blender-helper",
+          "title": "demo-org / blender-helper",
+          "rank": 3,
+          "category": "3D 建模 & Blender",
+          "score": 90,
+          "decision": "adopted",
+          "decided_at": "2026-01-16T07:55:00+08:00",
+          "label": "已采纳"
+        },
+        {
+          "repo": "demo-org/tiny-tools",
+          "url": "https://github.com/demo-org/tiny-tools",
+          "title": "demo-org / tiny-tools",
+          "rank": 4,
+          "category": "效率工具",
+          "score": 84,
+          "decision": "skipped",
+          "decided_at": "2026-01-16T07:56:00+08:00",
+          "label": "已跳过"
+        },
+        {
+          "repo": "demo-org/win-tweaks",
+          "url": "https://github.com/demo-org/win-tweaks",
+          "title": "demo-org / win-tweaks",
+          "rank": 5,
+          "category": "效率工具",
+          "score": 80,
+          "decision": "kept",
+          "decided_at": "2026-01-16T07:58:00+08:00",
+          "label": "已保留"
+        }
+      ]
+    }
+  ]
+}

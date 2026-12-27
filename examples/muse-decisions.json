@@ -1,0 +1,41 @@
+{
+  "date": "2026-01-15",
+  "exported_at": "2026-01-16T08:00:00+08:00",
+  "items": [
+    {
+      "repo": "demo-org/awesome-agent",
+      "url": "https://github.com/demo-org/awesome-agent",
+      "score": 91,
+      "decision": "adopted",
+      "decided_at": "2026-01-16T07:50:00+08:00"
+    },
+    {
+      "repo": "demo-org/code-genie",
+      "url": "https://github.com/demo-org/code-genie",
+      "score": 88,
+      "decision": "kept",
+      "decided_at": "2026-01-16T07:52:00+08:00"
+    },
+    {
+      "repo": "demo-org/blender-helper",
+      "url": "https://github.com/demo-org/blender-helper",
+      "score": 90,
+      "decision": "adopted",
+      "decided_at": "2026-01-16T07:55:00+08:00"
+    },
+    {
+      "repo": "demo-org/tiny-tools",
+      "url": "https://github.com/demo-org/tiny-tools",
+      "score": 84,
+      "decision": "skipped",
+      "decided_at": "2026-01-16T07:56:00+08:00"
+    },
+    {
+      "repo": "demo-org/win-tweaks",
+      "url": "https://github.com/demo-org/win-tweaks",
+      "score": 80,
+      "decision": "kept",
+      "decided_at": "2026-01-16T07:58:00+08:00"
+    }
+  ]
+}

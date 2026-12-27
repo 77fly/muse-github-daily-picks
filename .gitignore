@@ -1,0 +1,11 @@
+# 脚本运行时生成的 feed / inbox（示例数据在 examples/ 里，会提交）
+skills/muse-bridge/feed/
+skills/muse-bridge/inbox/
+
+# 杂项
+node_modules/
+*.tmp
+*.tmp-*
+processed/
+.DS_Store
+Thumbs.db

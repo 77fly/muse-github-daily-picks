@@ -1,0 +1,125 @@
+{
+  "schema": "github-digest-muse-feed/v1",
+  "date": "2026-01-15",
+  "issue": 2,
+  "issue_label": "第2期",
+  "issue_key": "2026-01-15-2",
+  "space_hint": "每日精选 · 拍板",
+  "title": "GitHub 每日精选 · 2026-01-15（第2期）",
+  "source_file": "2026-01-15-2.md",
+  "generated_at": "2026-12-27T13:26:51+08:00",
+  "item_count": 5,
+  "items": [
+    {
+      "id": "2026-01-15-2-demo-org-scene-craft",
+      "rank": 1,
+      "repo": "demo-org/scene-craft",
+      "title": "demo-org/scene-craft",
+      "url": "https://github.com/demo-org/scene-craft",
+      "extra_links": [],
+      "category": "3D 建模 & Blender",
+      "score": null,
+      "summary": "一个只有 1 MB 的 3D 建模小引擎，专门给 AI Agent（智能体，能自己动手干活的 AI 助手）准备。",
+      "what": "• 一个只有 1 MB 的 3D 建模小引擎，专门给 AI Agent（智能体，能自己动手干活的 AI 助手）准备。\n• 用 Rust 写成，GPL-3.0 开源协议，示例数据里约 3000 star。",
+      "why": "• 它是「无界面 Blender（headless，就是不弹软件窗口、直接在后台悄悄干活）」的超轻量平替。\n• 自带一种搭积木式的文字写法，切洞、合并、倒角都能串成一行，不用背顶点编号。\n• 还是个 3D 格式转换器，支持 GLB、OBJ、STL 等常见格式互转。",
+      "how": "• 定位提醒：它是给 AI 后台建模和转格式用的，平时手动精修渲染还是用 Blender。\n• 免安装先试（需要 Node.js）：`npx -y scene-craft --help`\n• 给 AI 接入 MCP：按 README 里的配置命令填好即可。",
+      "links": [
+        "https://github.com/demo-org/scene-craft"
+      ],
+      "decision": null,
+      "decision_label": null,
+      "issue": 2,
+      "issue_label": "第2期"
+    },
+    {
+      "id": "2026-01-15-2-demo-org-lazy-coder",
+      "rank": 2,
+      "repo": "demo-org/lazy-coder",
+      "title": "demo-org/lazy-coder",
+      "url": "https://github.com/demo-org/lazy-coder",
+      "extra_links": [],
+      "category": "AI 编程工具",
+      "score": null,
+      "summary": "一份给 AI 编程助手戴上的「最懒资深程序员」人设说明书（SKILL.md / AGENTS.md），MIT 开源，约 2 万 star。",
+      "what": "• 一份给 AI 编程助手戴上的「最懒资深程序员」人设说明书（SKILL.md / AGENTS.md），MIT 开源，约 2 万 star。\n• 核心不是软件，只是一份给 AI 看的工作规矩文件。",
+      "why": "• 理念很简单：能少写就少写，能用现成的就别重复造轮子。\n• 动手写代码前，AI 会先按 7 级台阶自问：真需要吗 → 仓库里有了吗 → 标准库能做吗 → …… → 实在不行才写最少能跑的代码。\n• 还带三个好用命令：审改动、全仓库体检、从任务到 PR 一条龙。",
+      "how": "• 把 AGENTS.md 放进项目文件夹，或者让 AI 把 skills/SKILL.md 装成技能。\n• 安全提醒：只从官方仓库获取，别装来路不明的同名文件。",
+      "links": [
+        "https://github.com/demo-org/lazy-coder"
+      ],
+      "decision": null,
+      "decision_label": null,
+      "issue": 2,
+      "issue_label": "第2期"
+    },
+    {
+      "id": "2026-01-15-2-demo-org-web-pilot",
+      "rank": 3,
+      "repo": "demo-org/web-pilot",
+      "title": "demo-org/web-pilot",
+      "url": "https://github.com/demo-org/web-pilot",
+      "extra_links": [],
+      "category": "AI Agent",
+      "score": null,
+      "summary": "一个「给 AI 用的浏览器」命令行工具，Rust 写成、Apache-2.0 开源协议，约 5000 star。",
+      "what": "• 一个「给 AI 用的浏览器」命令行工具，Rust 写成、Apache-2.0 开源协议，约 5000 star。\n• 让 AI 在后台常驻一个浏览器，敲一条短命令就能打开网页、看页面、点按钮、填表单。",
+      "why": "• 用快照（snapshot）把当前网页压成清爽的文字清单，每个按钮都编好号，AI 点编号就行，省流量又不易点错。\n• 功能很全：点击、填写、截图、转 PDF、录屏、管标签页，还能直接连上你正在用的 Chrome。",
+      "how": "• 免安装先试（需要 Node.js）：`npx web-pilot open example.com`\n• 正式安装：`npm install -g web-pilot`\n• 给 AI 接入：自带技能文件，也支持起 MCP 服务。",
+      "links": [
+        "https://github.com/demo-org/web-pilot"
+      ],
+      "decision": null,
+      "decision_label": null,
+      "issue": 2,
+      "issue_label": "第2期"
+    },
+    {
+      "id": "2026-01-15-2-demo-org-clip-maker",
+      "rank": 4,
+      "repo": "demo-org/clip-maker",
+      "title": "demo-org/clip-maker",
+      "url": "https://github.com/demo-org/clip-maker",
+      "extra_links": [],
+      "category": "效率工具",
+      "score": null,
+      "summary": "开源免费的「AI 视频切条」桌面软件（MIT 协议，Python + 桌面端），约 2500 star。",
+      "what": "• 开源免费的「AI 视频切条」桌面软件（MIT 协议，Python + 桌面端），约 2500 star。\n• 丢一个长视频或链接进去，自动帮你挑精彩片段、裁成竖屏、加字幕、起标题，直接导出短视频。",
+      "why": "• 特别适合把播客、访谈、课程、直播回放切成好几条干货短视频。\n• 本地优先：剪辑渲染都在自己电脑上跑，不用上传排队、也没有月费。",
+      "how": "• Windows 10/11 直接去 GitHub Releases 页面下安装包，已自带需要的运行环境。\n• 刚装完先点「Watch a sample」就能拿自带示例体验。",
+      "links": [
+        "https://github.com/demo-org/clip-maker"
+      ],
+      "decision": null,
+      "decision_label": null,
+      "issue": 2,
+      "issue_label": "第2期"
+    },
+    {
+      "id": "2026-01-15-2-demo-org-sys-cleaner",
+      "rank": 5,
+      "repo": "demo-org/sys-cleaner",
+      "title": "demo-org/sys-cleaner",
+      "url": "https://github.com/demo-org/sys-cleaner",
+      "extra_links": [],
+      "category": "效率工具",
+      "score": null,
+      "summary": "一个「Windows 系统大保健」开源工具（PowerShell 写成，MIT 协议），约 6000 star。",
+      "what": "• 一个「Windows 系统大保健」开源工具（PowerShell 写成，MIT 协议），约 6000 star。\n• 把批量装软件、去广告瘦身优化、系统排错、管 Windows 更新全塞进一个干净界面里。",
+      "why": "• 分四大块：Install（批量装常用软件）、Tweaks（优化去臃肿）、Config（排错修复）、Updates（管更新节奏）。\n• 特别适合新买电脑或者重装完 Windows 后一口气跑一遍，省下大半天折腾时间。",
+      "how": "• 在开始菜单右键打开「PowerShell（管理员）」，按 README 里的命令启动。\n• ⚠️ 安全提醒：它会用管理员权限改系统设置，动手前建议先建一个系统还原点，不确定的选项别乱动。",
+      "links": [
+        "https://github.com/demo-org/sys-cleaner"
+      ],
+      "decision": null,
+      "decision_label": null,
+      "issue": 2,
+      "issue_label": "第2期"
+    }
+  ],
+  "notes": [
+    "按 rank 顺序原样放进 Muse 的「每日精选 · 拍板」空间，不要另选项目。",
+    "score 为空时，用 Muse「每日精选 · 拍板」原来的打分规则给每条打分（≥80 才上榜）。",
+    "category 直接用作分类标签；链接用 url；卡片正文用 what / why / how。",
+    "同一天多期：date 仍是同一天（如 2026-12-27），期号看 issue / issue_label / title；按 date + url 去重——url 不在这一天里就新增，已存在才更新文字，不要因为日期相同就跳过或覆盖。"
+  ]
+}
