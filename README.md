@@ -249,7 +249,7 @@ flowchart TD
 ## 和路线 A 的共用部分
 
 - 选品话题、新手向文案、排版、每日推送内容（= 邮件正文）格式、邮件规则（主题 / 收件人 / 默认只建草稿）、去重、打分、拍板偏好、安装提醒：都在 [`docs/选品与文案规范.md`](docs/选品与文案规范.md)，`orca/SOUL.md` 和 `orca/roles/` 的提示词都按它写。
-- 路线 B 同样每期发邮件（`orca gmail draft` 建草稿，默认不自动发，见 [`orca/SOUL.md`](orca/SOUL.md) 流程 5）；`<DIGEST_DIR>\YYYY-MM-DD.md` 就是这一期的「每日推送内容」。
+- 路线 B 同样每期建邮件草稿（`orca gmail draft` 建 Gmail 草稿，默认不自动发，见 [`orca/SOUL.md`](orca/SOUL.md) 流程 5）；`<DIGEST_DIR>\YYYY-MM-DD.md` 就是这一期的「每日推送内容」。
 - 路线 A 的空间、技能、定时任务全在 Muse 云端；路线 B 在 Muse 那侧只用「本机 feed → 空间卡片」和「拍板 → inbox」两步（见 [`docs/muse-bridge.md`](docs/muse-bridge.md)）。
 
 ---
