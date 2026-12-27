@@ -12,7 +12,7 @@
 | `<YOUR_GH_ACCOUNT>` | 已 `gh auth login` 的 GitHub 账号 | `octocat` |
 | `<DIGEST_DIR>` | 每日精选文件夹（也用作 muse-bridge 的 `--root`） | `D:\GitHubPicks` |
 | `<MUSE_BRIDGE_DIR>` | 放 `skills/muse-bridge` 的目录 | `D:\GitHubPicks\bridge` |
-| `<SEARCHER_SESSION_ID>` | 搜索员 Claude 的 Orca 会话 ID（`orca_session_id:<uuid>`） | — |
+| `<SEARCHER_SESSION_ID>` | 搜索员 Claude 的 Orca 会话 ID（一串 UUID，在 Orca 里复制） | — |
 | `<COPYWRITER_SESSION_ID>` | 文案员 agy（Antigravity）的 Orca 会话 ID | — |
 | `<REVIEWER_BOT_NAME>` | 可选：帮你做安装评估的「质疑者」bot 名（不需要就删掉职责 4） | `质疑者` |
 | `<INSTALL_LOG>` | 安装记录文件 | `<DIGEST_DIR>\muse-install-log.md` |
